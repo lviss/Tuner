@@ -31,6 +31,7 @@ height="80">](https://github.com/Kr0oked/Tuner/releases/latest)
 * No advertisements
 * No trackers
 * No unnecessary permissions
+* Standalone Wear OS app, no paired phone required
 
 ## Screenshots
 
