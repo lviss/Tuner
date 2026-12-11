@@ -19,6 +19,7 @@
   -->
 
 <resources>
+    <string name="night_mode">Motyw</string>
     <string name="tuner">Tuner</string>
     <string name="tuner_permission_rationale">Dostęp do mikrofonu jest wymagany do wykrycia wysokości dźwięku Twojego instrumentu.</string>
     <string name="tuner_grant_permission">Przyznaj uprawnienie</string>
@@ -32,10 +33,6 @@
     <string name="solfege_notation">Notacja solmizacyjna</string>
     <string name="solfege_notation_summary">Do, Ré, Mi… zamiast C, D, E…</string>
     <string name="display">Wyświetlacz</string>
-    <string name="night_mode">Motyw</string>
-    <string name="night_mode_follow_system">Zgodnie z systemem</string>
-    <string name="night_mode_no">Jasny</string>
-    <string name="night_mode_yes">Ciemny</string>
     <string name="about">O aplikacji</string>
     <string name="author">Autor</string>
     <string name="license">Licencja</string>

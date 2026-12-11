@@ -19,6 +19,7 @@
   -->
 
 <resources>
+    <string name="night_mode">Thème</string>
     <string name="tuner">Accordeur</string>
     <string name="tuner_permission_rationale">L\'accès au microphone est nécessaire pour détecter la hauteur de votre instrument.</string>
     <string name="tuner_grant_permission">Autoriser l\'accès</string>
@@ -32,10 +33,6 @@
     <string name="solfege_notation">Notation en solfège</string>
     <string name="solfege_notation_summary">Do, Ré, Mi… au lieu de C, D, E…</string>
     <string name="display">Affichage</string>
-    <string name="night_mode">Thème</string>
-    <string name="night_mode_follow_system">Suivre le système</string>
-    <string name="night_mode_no">Clair</string>
-    <string name="night_mode_yes">Sombre</string>
     <string name="about">À propos</string>
     <string name="author">Auteur</string>
     <string name="license">Licence</string>

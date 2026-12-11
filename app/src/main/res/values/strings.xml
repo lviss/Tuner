@@ -19,6 +19,7 @@
   -->
 
 <resources>
+    <string name="night_mode">Theme</string>
     <string name="tuner">Tuner</string>
     <string name="tuner_permission_rationale">Microphone access is required to detect the pitch of your instrument.</string>
     <string name="tuner_grant_permission">Grant permission</string>
@@ -32,10 +33,6 @@
     <string name="solfege_notation">Solfège Notation</string>
     <string name="solfege_notation_summary">Do, Ré, Mi… instead of C, D, E…</string>
     <string name="display">Display</string>
-    <string name="night_mode">Theme</string>
-    <string name="night_mode_follow_system">Follow system</string>
-    <string name="night_mode_no">Light</string>
-    <string name="night_mode_yes">Dark</string>
     <string name="about">About</string>
     <string name="author">Author</string>
     <string name="license">License</string>

@@ -19,6 +19,7 @@
   -->
 
 <resources>
+    <string name="night_mode">Tema</string>
     <string name="tuner">Akort Cihazı</string>
     <string name="tuner_permission_rationale">Enstrümanınızın perdesini algılamak için mikrofon erişimi gereklidir.</string>
     <string name="tuner_grant_permission">İzin ver</string>
@@ -32,10 +33,6 @@
     <string name="solfege_notation">Solfej Notasyonu</string>
     <string name="solfege_notation_summary">C, D, E… yerine Do, Ré, Mi…</string>
     <string name="display">Görünüm</string>
-    <string name="night_mode">Tema</string>
-    <string name="night_mode_follow_system">Sistemi izle</string>
-    <string name="night_mode_no">Açık</string>
-    <string name="night_mode_yes">Koyu</string>
     <string name="about">Hakkında</string>
     <string name="author">Yazar</string>
     <string name="license">Lisans</string>
