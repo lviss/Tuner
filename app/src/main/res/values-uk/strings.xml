@@ -19,6 +19,7 @@
   -->
 
 <resources>
+    <string name="night_mode">Тема</string>
     <string name="tuner">Тюнер</string>
     <string name="tuner_permission_rationale">Доступ до мікрофона потрібен для визначення висоти звуку вашого інструмента.</string>
     <string name="tuner_grant_permission">Надати дозвіл</string>
@@ -32,10 +33,6 @@
     <string name="solfege_notation">Сольфеджіо</string>
     <string name="solfege_notation_summary">Do, Ré, Mi… замість C, D, E…</string>
     <string name="display">Екран</string>
-    <string name="night_mode">Тема</string>
-    <string name="night_mode_follow_system">Як у системі</string>
-    <string name="night_mode_no">Світла</string>
-    <string name="night_mode_yes">Темна</string>
     <string name="about">Про застосунок</string>
     <string name="author">Автор</string>
     <string name="license">Ліцензія</string>

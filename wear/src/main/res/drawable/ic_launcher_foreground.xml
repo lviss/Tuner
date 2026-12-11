@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!--
+  ~ This file is part of Tuner.
+  ~ Copyright (C) 2026 Philipp Bobek <philipp.bobek@mailbox.org>
+  ~
+  ~ This program is free software: you can redistribute it and/or modify
+  ~ it under the terms of the GNU General Public License as published by
+  ~ the Free Software Foundation, either version 3 of the License, or
+  ~ (at your option) any later version.
+  ~
+  ~ Tuner is distributed in the hope that it will be useful,
+  ~ but WITHOUT ANY WARRANTY; without even the implied warranty of
+  ~ MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+  ~ GNU General Public License for more details.
+  ~
+  ~ You should have received a copy of the GNU General Public License
+  ~ along with this program.  If not, see <http://www.gnu.org/licenses/>.
+  -->
+
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+        android:width="108dp"
+        android:height="108dp"
+        android:viewportWidth="108"
+        android:viewportHeight="108">
+    <group
+            android:pivotX="54"
+            android:pivotY="54"
+            android:scaleX="0.57"
+            android:scaleY="0.57">
+        <group
+                android:pivotX="54"
+                android:pivotY="54"
+                android:scaleX="0.81"
+                android:scaleY="0.85"
+                android:translateY="-5.7375">
+            <path
+                    android:fillColor="#FFFFFF"
+                    android:pathData="M47.25,112.5 C47.25,94.5 31.5,85.5 31.5,63 L31.5,18 Q31.5,15.75 33.75,15.75 L40.5,15.75 Q42.75,15.75 42.75,18 L42.75,63 C42.75,81 65.25,81 65.25,63 L65.25,18 Q65.25,15.75 67.5,15.75 L74.25,15.75 Q76.5,15.75 76.5,18 L76.5,63 C76.5,85.5 60.75,94.5 60.75,112.5 Z" />
+            <path
+                    android:fillColor="@android:color/transparent"
+                    android:pathData="M22.5,22.5 Q15.75,40.5 22.5,58.5 M9,13.5 Q0,40.5 9,67.5 M85.5,22.5 Q92.25,40.5 85.5,58.5 M99,13.5 Q108,40.5 99,67.5"
+                    android:strokeWidth="6.75"
+                    android:strokeColor="#FFFFFF"
+                    android:strokeLineCap="butt" />
+        </group>
+    </group>
+</vector>

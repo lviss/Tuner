@@ -19,6 +19,7 @@
   -->
 
 <resources>
+    <string name="night_mode">थीम</string>
     <string name="tuner">ट्यूनर</string>
     <string name="tuner_permission_rationale">आपके वाद्ययंत्र की पिच का पता लगाने के लिए माइक्रोफ़ोन एक्सेस आवश्यक है।</string>
     <string name="tuner_grant_permission">अनुमति दें</string>
@@ -32,10 +33,6 @@
     <string name="solfege_notation">सोल्फेज संकेतन</string>
     <string name="solfege_notation_summary">C, D, E… के बजाय Do, Ré, Mi…</string>
     <string name="display">डिस्प्ले</string>
-    <string name="night_mode">थीम</string>
-    <string name="night_mode_follow_system">सिस्टम का अनुसरण करें</string>
-    <string name="night_mode_no">हल्का</string>
-    <string name="night_mode_yes">गहरा</string>
     <string name="about">ऐप के बारे में</string>
     <string name="author">लेखक</string>
     <string name="license">लाइसेंस</string>

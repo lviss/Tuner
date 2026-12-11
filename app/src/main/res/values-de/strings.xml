@@ -19,6 +19,7 @@
   -->
 
 <resources>
+    <string name="night_mode">Design</string>
     <string name="tuner">Stimmgerät</string>
     <string name="tuner_permission_rationale">Mikrofonzugriff wird benötigt, um die Tonhöhe deines Instruments zu erkennen.</string>
     <string name="tuner_grant_permission">Zugriff erlauben</string>
@@ -32,10 +33,6 @@
     <string name="solfege_notation">Solfège-Notation</string>
     <string name="solfege_notation_summary">Do, Ré, Mi… statt C, D, E…</string>
     <string name="display">Anzeige</string>
-    <string name="night_mode">Design</string>
-    <string name="night_mode_follow_system">Systemstandard</string>
-    <string name="night_mode_no">Hell</string>
-    <string name="night_mode_yes">Dunkel</string>
     <string name="about">Über die App</string>
     <string name="author">Autor</string>
     <string name="license">Lizenz</string>
