@@ -19,6 +19,7 @@
   -->
 
 <resources>
+    <string name="night_mode">テーマ</string>
     <string name="tuner">チューナー</string>
     <string name="tuner_permission_rationale">楽器の音程を検出するにはマイクへのアクセスが必要です。</string>
     <string name="tuner_grant_permission">権限を許可</string>
@@ -32,10 +33,6 @@
     <string name="solfege_notation">ソルフェージュ表記</string>
     <string name="solfege_notation_summary">C、D、E…の代わりにDo、Ré、Mi…</string>
     <string name="display">画面表示</string>
-    <string name="night_mode">テーマ</string>
-    <string name="night_mode_follow_system">システムに従う</string>
-    <string name="night_mode_no">ライト</string>
-    <string name="night_mode_yes">ダーク</string>
     <string name="about">アプリについて</string>
     <string name="author">作者</string>
     <string name="license">ライセンス</string>

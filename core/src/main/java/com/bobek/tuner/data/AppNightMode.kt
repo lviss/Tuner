@@ -19,7 +19,7 @@
 package com.bobek.tuner.data
 
 import androidx.annotation.StringRes
-import com.bobek.tuner.R
+import com.bobek.tuner.core.R
 import com.bobek.tuner.settings.PreferenceConstants
 
 enum class AppNightMode(

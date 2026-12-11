@@ -19,6 +19,7 @@
   -->
 
 <resources>
+    <string name="night_mode">主題</string>
     <string name="tuner">調音器</string>
     <string name="tuner_permission_rationale">需要麥克風權限才能偵測樂器的音高。</string>
     <string name="tuner_grant_permission">授予權限</string>
@@ -32,10 +33,6 @@
     <string name="solfege_notation">唱名記譜法</string>
     <string name="solfege_notation_summary">用 Do、Ré、Mi…代替 C、D、E…</string>
     <string name="display">顯示</string>
-    <string name="night_mode">主題</string>
-    <string name="night_mode_follow_system">跟隨系統</string>
-    <string name="night_mode_no">淺色</string>
-    <string name="night_mode_yes">深色</string>
     <string name="about">關於</string>
     <string name="author">作者</string>
     <string name="license">授權</string>

@@ -19,6 +19,7 @@
   -->
 
 <resources>
+    <string name="night_mode">테마</string>
     <string name="tuner">튜너</string>
     <string name="tuner_permission_rationale">악기의 음높이를 감지하려면 마이크 접근 권한이 필요합니다.</string>
     <string name="tuner_grant_permission">권한 허용</string>
@@ -32,10 +33,6 @@
     <string name="solfege_notation">솔페지오 표기법</string>
     <string name="solfege_notation_summary">C, D, E… 대신 Do, Ré, Mi…</string>
     <string name="display">화면</string>
-    <string name="night_mode">테마</string>
-    <string name="night_mode_follow_system">시스템 설정 따르기</string>
-    <string name="night_mode_no">밝게</string>
-    <string name="night_mode_yes">어둡게</string>
     <string name="about">정보</string>
     <string name="author">제작자</string>
     <string name="license">라이선스</string>

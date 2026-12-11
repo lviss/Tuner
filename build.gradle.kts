@@ -21,6 +21,7 @@ import com.diffplug.spotless.kotlin.KtfmtStep.TrailingCommaManagementStrategy
 
 plugins {
     alias(libs.plugins.android.application) apply false
+    alias(libs.plugins.android.library) apply false
     alias(libs.plugins.hilt.android) apply false
     alias(libs.plugins.kotlin.compose) apply false
     alias(libs.plugins.ksp) apply false
@@ -41,7 +42,7 @@ spotless {
     }
 
     kotlin {
-        target("app/src/**/*.kt")
+        target("app/src/**/*.kt", "core/src/**/*.kt", "wear/src/**/*.kt")
         targetExclude("**/build/**")
         ktfmt(ktfmtVersion).kotlinlangStyle().configure(ktfmtOptions)
         licenseHeaderFile(licenseHeader)
@@ -62,6 +63,8 @@ spotless {
             "gradle/*.toml",
             "app/proguard-rules.pro",
             "app/src/**/*.xml",
+            "core/src/**/*.xml",
+            "wear/src/**/*.xml",
             "Gemfile",
             "fastlane/Appfile",
             "fastlane/Fastfile",
@@ -70,7 +73,13 @@ spotless {
             ".githooks/*",
         )
         // License texts are shown verbatim in the app; store metadata is uploaded as-is
-        targetExclude("**/build/**", "app/src/main/res/raw/**", "fastlane/metadata/**", ".idea/**", ".gradle/**")
+        targetExclude(
+            "**/build/**",
+            "app/src/main/res/raw/**",
+            "fastlane/metadata/**",
+            ".idea/**",
+            ".gradle/**",
+        )
         trimTrailingWhitespace()
         leadingTabsToSpaces()
         endWithNewline()
