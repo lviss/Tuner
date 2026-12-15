@@ -19,6 +19,7 @@
   -->
 
 <resources>
+    <string name="night_mode">Tema</string>
     <string name="tuner">Accordatore</string>
     <string name="tuner_permission_rationale">È necessario l\'accesso al microfono per rilevare l\'intonazione del tuo strumento.</string>
     <string name="tuner_grant_permission">Concedi permesso</string>
@@ -32,10 +33,6 @@
     <string name="solfege_notation">Notazione solfeggio</string>
     <string name="solfege_notation_summary">Do, Ré, Mi… invece di C, D, E…</string>
     <string name="display">Schermo</string>
-    <string name="night_mode">Tema</string>
-    <string name="night_mode_follow_system">Segui sistema</string>
-    <string name="night_mode_no">Chiaro</string>
-    <string name="night_mode_yes">Scuro</string>
     <string name="about">Informazioni</string>
     <string name="author">Autore</string>
     <string name="license">Licenza</string>

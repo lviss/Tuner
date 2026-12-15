@@ -31,11 +31,62 @@ height="80">](https://github.com/Kr0oked/Tuner/releases/latest)
 * No advertisements
 * No trackers
 * No unnecessary permissions
+* Standalone Wear OS app, no paired phone required
 
 ## Screenshots
 
 <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/1.png" alt="Screenshot Night" height="500"/>
 <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/2.png" alt="Screenshot Day" height="500"/>
+
+## Wear OS
+
+The `:wear` module is a standalone Wear OS app: it runs the tuner entirely on the watch, with no
+paired phone or companion app required.
+
+### Reproducible build environment
+
+A `flake.nix` is provided for a reproducible build environment (JDK 11 and 21, the Android SDK
+platform and build tools this project compiles against, and Gradle), via [Nix](https://nixos.org/):
+
+```bash
+nix develop
+./gradlew assembleDebug
+```
+
+This builds debug APKs for both the phone app (`app/build/outputs/apk/debug/app-debug.apk`) and
+the Wear OS app (`wear/build/outputs/apk/debug/wear-debug.apk`).
+
+### Installing on a physical Pixel Watch
+
+Debugging over Bluetooth isn't supported on Wear OS 3 and later, so install over Wi-Fi:
+
+1. On the watch, go to **Settings > System > About > Versions** and tap **Build number** seven
+   times to enable Developer options.
+2. Go to **Settings > Developer options** and turn on **ADB debugging**, then turn on
+   **Wireless debugging**. When prompted, allow it for your network.
+3. Make sure your computer and the watch are on the same Wi-Fi network.
+4. Still under **Wireless debugging**, tap **Pair new device**. The watch shows a pairing code, an
+   IP address, and a port. On your computer, run:
+
+   ```bash
+   adb pair <ip-address>:<pairing-port>
+   ```
+
+   and enter the pairing code when prompted. You only need to pair once.
+
+5. Back on the **Wireless debugging** screen (not the pairing dialog), note the IP address and
+   port shown there for the *connection* — it's a different port from pairing. Connect to it:
+
+   ```bash
+   adb connect <ip-address>:<connection-port>
+   ```
+6. Install the Wear OS APK:
+
+   ```bash
+   adb -s <ip-address>:<connection-port> install -r wear/build/outputs/apk/debug/wear-debug.apk
+   ```
+
+Turn off **Wireless debugging** on the watch afterwards to save battery.
 
 ## Contributing
 

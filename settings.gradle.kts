@@ -45,3 +45,7 @@ dependencyResolutionManagement {
 rootProject.name = "Tuner"
 
 include(":app")
+
+include(":core")
+
+include(":wear")

@@ -1,5 +1,5 @@
-# Builds release APKs for the phone app (:app) and, once that module lands, the Wear OS app
-# (:wear), signs them with a persistent CI key, and attaches them to the pull request.
+# Builds release APKs for the phone app (:app) and the Wear OS app (:wear), signs them with a
+# persistent CI key, and attaches them to the pull request.
 #
 # Signing key: TUNER_CI_KEYSTORE_BASE64 holds a keystore generated specifically for these CI
 # test builds (see app/build.gradle.kts). It gives successive builds of the same PR a stable
@@ -56,8 +56,8 @@ jobs:
           TUNER_CI_KEYSTORE_PASSWORD: ${{ secrets.TUNER_CI_KEYSTORE_PASSWORD }}
           TUNER_CI_KEY_ALIAS: ${{ secrets.TUNER_CI_KEY_ALIAS }}
           TUNER_CI_KEY_PASSWORD: ${{ secrets.TUNER_CI_KEY_PASSWORD }}
-        # Unqualified `assembleRelease` runs for every module that defines it - :app today, and
-        # :wear automatically once that module lands - so this doesn't need to list module paths.
+        # Unqualified `assembleRelease` runs for every module that defines it - :app and :wear -
+        # so this doesn't need to list module paths.
         run: ./gradlew assembleRelease
 
       - name: Upload APKs as workflow artifacts

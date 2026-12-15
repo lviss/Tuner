@@ -19,6 +19,7 @@
   -->
 
 <resources>
+    <string name="night_mode">Thema</string>
     <string name="tuner">Stemapparaat</string>
     <string name="tuner_permission_rationale">Microfoontoegang is vereist om de toonhoogte van je instrument te detecteren.</string>
     <string name="tuner_grant_permission">Toestemming verlenen</string>
@@ -32,10 +33,6 @@
     <string name="solfege_notation">Solfège-notatie</string>
     <string name="solfege_notation_summary">Do, Ré, Mi… in plaats van C, D, E…</string>
     <string name="display">Scherm</string>
-    <string name="night_mode">Thema</string>
-    <string name="night_mode_follow_system">Systeem volgen</string>
-    <string name="night_mode_no">Licht</string>
-    <string name="night_mode_yes">Donker</string>
     <string name="about">Over</string>
     <string name="author">Auteur</string>
     <string name="license">Licentie</string>
