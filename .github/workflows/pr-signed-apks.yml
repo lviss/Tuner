@@ -1,0 +1,76 @@
+# Builds release APKs for the phone app (:app) and, once that module lands, the Wear OS app
+# (:wear), signs them with a persistent CI key, and attaches them to the pull request.
+#
+# Signing key: TUNER_CI_KEYSTORE_BASE64 holds a keystore generated specifically for these CI
+# test builds (see app/build.gradle.kts). It gives successive builds of the same PR a stable
+# signature so testers can install updates over each other, but it is NOT the production Play
+# Store release key - don't reuse it for a store release.
+#
+# Fork limitation: pull_request workflows triggered from a forked repository don't get secret
+# access, so this only works for branches pushed to this repository directly, which is all this
+# project currently uses. Accepting external contributions via forked PRs would need a different
+# setup (e.g. pull_request_target, which carries its own security trade-offs).
+
+name: PR signed APKs
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+    branches: [master]
+
+concurrency:
+  group: pr-signed-apks-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+  pull-requests: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Set up JDK
+        uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v6
+
+      - name: Check formatting
+        run: ./gradlew spotlessCheck
+
+      - name: Decode CI signing keystore
+        env:
+          TUNER_CI_KEYSTORE_BASE64: ${{ secrets.TUNER_CI_KEYSTORE_BASE64 }}
+        run: echo "$TUNER_CI_KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/tuner-ci-release.keystore"
+
+      - name: Build signed release APKs
+        env:
+          TUNER_CI_KEYSTORE_PATH: ${{ runner.temp }}/tuner-ci-release.keystore
+          TUNER_CI_KEYSTORE_PASSWORD: ${{ secrets.TUNER_CI_KEYSTORE_PASSWORD }}
+          TUNER_CI_KEY_ALIAS: ${{ secrets.TUNER_CI_KEY_ALIAS }}
+          TUNER_CI_KEY_PASSWORD: ${{ secrets.TUNER_CI_KEY_PASSWORD }}
+        # Unqualified `assembleRelease` runs for every module that defines it - :app today, and
+        # :wear automatically once that module lands - so this doesn't need to list module paths.
+        run: ./gradlew assembleRelease
+
+      - name: Upload APKs as workflow artifacts
+        uses: actions/upload-artifact@v7
+        with:
+          name: signed-apks
+          path: '**/build/outputs/apk/release/*.apk'
+          if-no-files-found: error
+
+      - name: Link APKs from the PR
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh pr comment "${{ github.event.pull_request.number }}" \
+            --body "Signed test APKs for this PR: see the \`signed-apks\` artifact on [this workflow run](${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }})." \
+            --edit-last --create-if-none
