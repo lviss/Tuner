@@ -80,7 +80,6 @@ Debugging over Bluetooth isn't supported on Wear OS 3 and later, so install over
    ```bash
    adb connect <ip-address>:<connection-port>
    ```
-
 6. Install the Wear OS APK:
 
    ```bash
