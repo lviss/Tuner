@@ -70,6 +70,8 @@
 
           # ANDROID_HOME / ANDROID_SDK_ROOT are already exported by androidSdk's setup hook.
           JAVA_HOME = jdk21.home;
+          JAVA11_HOME = "${jdk11}";
+
           GRADLE_OPTS =
             # Extends (doesn't replace) Gradle's toolchain auto-detection, so the plain JDK 11
             # toolchain that :app/:core/:wear compile against resolves locally instead of over
@@ -84,6 +86,9 @@
             + " -Dorg.gradle.project.android.aapt2FromMavenOverride=${androidSdk}/share/android-sdk/build-tools/37.0.0/aapt2";
 
           shellHook = ''
+            export JAVA_HOME="${jdk21}"
+            export JAVA11_HOME="${jdk11}"
+
             echo "Tuner dev shell: JDK 11 + JDK 21 (Temurin) + Android SDK (platform 37.2, build-tools 37.0.0)"
             echo "Build with the repo's own wrapper, which pins the exact Gradle version: ./gradlew assembleDebug"
           '';
