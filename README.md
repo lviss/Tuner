@@ -45,8 +45,8 @@ paired phone or companion app required.
 
 ### Reproducible build environment
 
-A `flake.nix` is provided for a reproducible build environment (JDK 21, the Android SDK platform
-and build tools this project compiles against, and Gradle), via [Nix](https://nixos.org/):
+A `flake.nix` is provided for a reproducible build environment (JDK 11 and 21, the Android SDK
+platform and build tools this project compiles against, and Gradle), via [Nix](https://nixos.org/):
 
 ```bash
 nix develop
@@ -80,6 +80,7 @@ Debugging over Bluetooth isn't supported on Wear OS 3 and later, so install over
    ```bash
    adb connect <ip-address>:<connection-port>
    ```
+
 6. Install the Wear OS APK:
 
    ```bash
