@@ -71,4 +71,5 @@ jobs:
             app/build/outputs/apk/release/*.apk \
             wear/build/outputs/apk/release/*.apk \
             --title "${{ steps.vars.outputs.tag }}" \
+            --target "${{ github.sha }}" \
             --generate-notes
