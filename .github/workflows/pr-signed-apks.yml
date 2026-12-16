@@ -3,8 +3,9 @@
 #
 # Signing key: TUNER_CI_KEYSTORE_BASE64 holds a keystore generated specifically for these CI
 # test builds (see app/build.gradle.kts). It gives successive builds of the same PR a stable
-# signature so testers can install updates over each other, but it is NOT the production Play
-# Store release key - don't reuse it for a store release.
+# signature so testers can install updates over each other; release.yml also signs published
+# GitHub Release APKs with this same key. It is NOT the production Play Store release key -
+# don't reuse it for a store release.
 #
 # Fork limitation: pull_request workflows triggered from a forked repository don't get secret
 # access, so this only works for branches pushed to this repository directly, which is all this
