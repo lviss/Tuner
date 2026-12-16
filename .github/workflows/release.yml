@@ -1,5 +1,5 @@
 # Builds release APKs for the phone app (:app) and the Wear OS app (:wear), signs them with the
-# persistent CI key (see pr-signed-apks.yml for details on that key), and publishes them as
+# persistent CI key (see app/build.gradle.kts for details on that key), and publishes them as
 # assets on a GitHub Release.
 
 name: Release
