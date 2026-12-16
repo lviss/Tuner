@@ -51,9 +51,11 @@ jobs:
 
       - name: Resolve release tag
         id: vars
+        env:
+          TAG_INPUT: ${{ inputs.tag }}
         run: |
           if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
-            tag="${{ inputs.tag }}"
+            tag="$TAG_INPUT"
             if [ -z "$tag" ]; then
               echo "::error::tag input is required for a workflow_dispatch run" >&2
               exit 1
@@ -66,10 +68,11 @@ jobs:
       - name: Publish GitHub Release
         env:
           GH_TOKEN: ${{ github.token }}
+          RELEASE_TAG: ${{ steps.vars.outputs.tag }}
         run: |
-          gh release create "${{ steps.vars.outputs.tag }}" \
+          gh release create "$RELEASE_TAG" \
             app/build/outputs/apk/release/*.apk \
             wear/build/outputs/apk/release/*.apk \
-            --title "${{ steps.vars.outputs.tag }}" \
+            --title "$RELEASE_TAG" \
             --target "${{ github.sha }}" \
             --generate-notes
