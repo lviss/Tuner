@@ -15,10 +15,7 @@ from the [releases page](https://github.com/lviss/Tuner/releases).
 </div>
 
 > This repository is a fork of the original [Tuner](https://github.com/Kr0oked/Tuner). This fork adds a standalone
-> Wear OS build. Changes cannot be submitted as pull requests upstream because that repository restricts pull
-> requests, returning: "An owner of this repository has limited the ability to open a pull request to users that
->
->> are collaborators on this repository."
+> Wear OS build. Upstream restricts pull requests to its own collaborators, so changes can't be submitted there.
 
 ## Features
 
