@@ -14,7 +14,7 @@ on:
         description: >-
           Tag to release (e.g. v0.2.0). Created if it doesn't exist yet. Required for manual
           runs; ignored on tag-push runs, which use the pushed tag.
-        required: false
+        required: true
 
 jobs:
   release:

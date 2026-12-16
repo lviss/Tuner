@@ -29,6 +29,13 @@ java {
     }
 }
 
+// Signing for CI test builds only: TUNER_CI_KEYSTORE_PATH points at a keystore decoded from the
+// TUNER_CI_KEYSTORE_BASE64 repository secret by .github/workflows/pr-signed-apks.yml. That key was
+// generated solely to give PR test builds a stable signature across runs; it is not the production
+// Play Store release key. The release build type stays unsigned when the env vars are absent, e.g.
+// for local builds.
+val ciKeystorePath = System.getenv("TUNER_CI_KEYSTORE_PATH")
+
 android {
     namespace = "com.bobek.tuner.wear"
     compileSdk {
@@ -41,6 +48,25 @@ android {
         targetSdk = 37
         versionCode = 1
         versionName = "1.2.0"
+    }
+
+    signingConfigs {
+        if (ciKeystorePath != null) {
+            create("ci") {
+                storeFile = file(ciKeystorePath)
+                storePassword = System.getenv("TUNER_CI_KEYSTORE_PASSWORD")
+                keyAlias = System.getenv("TUNER_CI_KEY_ALIAS")
+                keyPassword = System.getenv("TUNER_CI_KEY_PASSWORD")
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            if (ciKeystorePath != null) {
+                signingConfig = signingConfigs.getByName("ci")
+            }
+        }
     }
 
     buildFeatures {
