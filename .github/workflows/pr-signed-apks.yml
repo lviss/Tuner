@@ -1,10 +1,9 @@
 # Builds release APKs for the phone app (:app) and the Wear OS app (:wear), signs them with a
 # persistent CI key, and attaches them to the pull request.
 #
-# Signing key: TUNER_CI_KEYSTORE_BASE64 holds a keystore generated specifically for these CI
-# test builds (see app/build.gradle.kts). It gives successive builds of the same PR a stable
-# signature so testers can install updates over each other, but it is NOT the production Play
-# Store release key - don't reuse it for a store release.
+# Signing key: TUNER_CI_KEYSTORE_BASE64 holds the CI keystore described in app/build.gradle.kts.
+# It gives successive builds of the same PR a stable signature so testers can install updates
+# over each other.
 #
 # Fork limitation: pull_request workflows triggered from a forked repository don't get secret
 # access, so this only works for branches pushed to this repository directly, which is all this

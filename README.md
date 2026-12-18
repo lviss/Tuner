@@ -9,22 +9,13 @@
 The app listens through your microphone and shows in real time how close each note is,
 with a clean interface and no distractions.
 
-[<img src="https://fdroid.gitlab.io/artwork/badge/get-it-on.png"
-alt="Get it on F-Droid"
-height="80">](https://f-droid.org/packages/com.bobek.tuner/)
-[<img src="https://play.google.com/intl/en_us/badges/images/generic/en-play-badge.png"
-alt="Get it on Google Play"
-height="80">](https://play.google.com/store/apps/details?id=com.bobek.tuner)
-[<img src="https://i.ibb.co/q0mdc4Z/get-it-on-github.png"
-alt="Get it on GitHub"
-height="80">](https://github.com/Kr0oked/Tuner/releases/latest)
+You can download builds from this repository in the Releases section in the sidebar, or directly
+from the [releases page](https://github.com/lviss/Tuner/releases).
 
 </div>
 
 > This repository is a fork of the original [Tuner](https://github.com/Kr0oked/Tuner). This fork adds a standalone
-> Wear OS build. Changes cannot be submitted as pull requests upstream because that repository restricts pull
-> requests, returning: "An owner of this repository has limited the ability to open a pull request to users that
-> are collaborators on this repository."
+> Wear OS build. Upstream restricts pull requests to its own collaborators, so changes can't be submitted there.
 
 ## Features
 

@@ -37,11 +37,11 @@ java {
     }
 }
 
-// Signing for CI test builds only: TUNER_CI_KEYSTORE_PATH points at a keystore decoded from the
-// TUNER_CI_KEYSTORE_BASE64 repository secret by .github/workflows/pr-signed-apks.yml. That key was
-// generated solely to give PR test builds a stable signature across runs; it is not the production
-// Play Store release key. The release build type stays unsigned when the env vars are absent, e.g.
-// for local builds.
+// Signing for CI builds: TUNER_CI_KEYSTORE_PATH points at a keystore decoded from the
+// TUNER_CI_KEYSTORE_BASE64 repository secret by .github/workflows/pr-signed-apks.yml and
+// .github/workflows/release.yml. That key gives PR test builds a stable signature across runs and
+// also signs published GitHub Release APKs; it is not the production Play Store release key. The
+// release build type stays unsigned when the env vars are absent, e.g. for local builds.
 val ciKeystorePath = System.getenv("TUNER_CI_KEYSTORE_PATH")
 
 android {

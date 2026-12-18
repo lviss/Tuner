@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Overview
 
-Simple tuner app for Android (Kotlin + Jetpack Compose), published on F-Droid and Google Play.
+Simple tuner app for Android (Kotlin + Jetpack Compose), distributed via GitHub Releases.
 Package: `com.bobek.tuner`.
 
 ## Build & Test Commands

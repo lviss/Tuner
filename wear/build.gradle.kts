@@ -29,6 +29,9 @@ java {
     }
 }
 
+// Signing for CI builds: see app/build.gradle.kts for what TUNER_CI_KEYSTORE_PATH and the CI key are.
+val ciKeystorePath = System.getenv("TUNER_CI_KEYSTORE_PATH")
+
 android {
     namespace = "com.bobek.tuner.wear"
     compileSdk {
@@ -41,6 +44,25 @@ android {
         targetSdk = 37
         versionCode = 1
         versionName = "1.2.0"
+    }
+
+    signingConfigs {
+        if (ciKeystorePath != null) {
+            create("ci") {
+                storeFile = file(ciKeystorePath)
+                storePassword = System.getenv("TUNER_CI_KEYSTORE_PASSWORD")
+                keyAlias = System.getenv("TUNER_CI_KEY_ALIAS")
+                keyPassword = System.getenv("TUNER_CI_KEY_PASSWORD")
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            if (ciKeystorePath != null) {
+                signingConfig = signingConfigs.getByName("ci")
+            }
+        }
     }
 
     buildFeatures {
